@@ -1,6 +1,20 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "items": [
+    {
+      "id": "2026-11-30-12",
+      "date": "2026-11-30",
+      "title": "【物理學家向黑洞發送量子探針，但探針始終未能抵達中心】",
+      "summary": "呢個係刊於 Physics Letters B 嘅數學模型，不是真係把探針或太空船發射入去真黑洞。作者 Vishnulal Cheriyodathillathu、Tanmay Patil、Saurya Das、Soumen Basak 只探討不自轉嘅 Schwarzschild（史瓦西）黑洞同最簡單一類量子探針，結果係探針要花無限長時間先到得中心，經典奇點被推到可及範圍之外。論文題名 Inaccessibility of the Schwarzschild singularity to quantum probes，第 883 卷（2026 年 12 月），文章號 141160，DOI: 10.1016/j.physletb.2026.141160。計入真實自轉同更複雜量子性質之後，奇點係咪仍然不可達，目前並不確定；呢個模型沒有證明所有黑洞中心都去唔到。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122131036257337526&id=61590125804782",
+      "source_url": "https://www.sciencealert.com/physicists-sent-a-quantum-probe-into-a-black-hole-it-never-reached-the-center",
+      "status": "published",
+      "tags": [
+        "量子探針",
+        "黑洞",
+        "奇點"
+      ]
+    },
     {
       "id": "2026-11-28-33",
       "date": "2026-11-28",
