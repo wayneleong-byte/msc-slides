@@ -1,6 +1,20 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "items": [
+    {
+      "id": "2026-12-02-25",
+      "date": "2026-12-02",
+      "title": "【Anthropic 新算法動搖兩項後量子加密標準嘅長期信心】",
+      "summary": "人工智能公司 Anthropic 公布一種新算法，降低咗它對兩項後量子加密（post-quantum cryptography）標準——ML-KEM 同 ML-DSA——長期安全性嘅信心，但對今日實際系統無即時後果。呢項結果只針對非常大嘅密鑰，規模被形容為不切實際嘅「銀河尺度」（galactic），而且需要大型量子電腦。動搖嘅係對結構化格子嘅長期信心，不是「而家常用加密已被破解」，亦唔等於應該停下轉向後量子加密。呢篇係 2026 年 12 月 1 日 MIT Technology Review 嘅科技報道，不是一篇已列卷期嘅期刊論文。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122131294959337526&id=61590125804782",
+      "source_url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+      "status": "published",
+      "tags": [
+        "後量子加密",
+        "Anthropic",
+        "格密碼"
+      ]
+    },
     {
       "id": "2026-11-30-12",
       "date": "2026-11-30",
