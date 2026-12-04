@@ -1,6 +1,34 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-05",
   "items": [
+    {
+      "id": "2026-12-05-16",
+      "date": "2026-12-05",
+      "title": "【研究人員研發出巨型原子，重塑光與物質嘅交互方式】",
+      "summary": "瑞士聯邦理工學院洛桑分校（EPFL）研究人員，首次喺結構化光子浴（structured photonic bath）入面示範巨型原子（giant atom）行為，觀察到超強耦合同方向性光子發射。呢個仍屬實驗室階段演示，並不是已經可以部署嘅量子通訊產品。論文於 2026 年 12 月 3 日發表（DOI 10.1038/s41567-026-03481-3）。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122131662429337526&id=61590125804782",
+      "source_url": "https://phys.org/news/2026-12-giant-atom-reshapes-interact.html",
+      "status": "published",
+      "tags": [
+        "巨型原子",
+        "結構化光子浴",
+        "EPFL"
+      ]
+    },
+    {
+      "id": "2026-12-05-04",
+      "date": "2026-12-05",
+      "title": "【為尋找真正嘅量子時間晶體而展開嘅14年探索，如今或許更接近現實】",
+      "summary": "研究人員提出一套理論模型，令尋找真正量子時間晶體（quantum time crystal）嘅 14 年探索，或許更接近現實。呢個係尚未經同行評審嘅理論預印本（arXiv 2611.31370，2026-11-23），無期刊 DOI；「更接近現實」並不是已經做成可用嘅實際裝置。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122131660689337526&id=61590125804782",
+      "source_url": "https://www.sciencealert.com/a-bizarre-quantum-state-could-realize-the-original-dream-of-a-time-crystal-perpetual-motion",
+      "status": "published",
+      "tags": [
+        "量子時間晶體",
+        "預印本",
+        "理論"
+      ]
+    },
     {
       "id": "2026-12-02-25",
       "date": "2026-12-02",
