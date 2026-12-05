@@ -2,6 +2,34 @@
   "updated": "2026-12-05",
   "items": [
     {
+      "id": "2026-12-05-18",
+      "date": "2026-12-05",
+      "title": "【中繼放大器有望克服遠距離量子通訊嘅關鍵障礙】",
+      "summary": "格里菲斯大學（Griffith University）團隊喺實驗中驗證，把量子放大器放喺通訊通道中點（midpoint amplifier），可以喺無需量子中繼器（quantum repeater）嘅情況下，超越「無中繼器直接傳輸率」界限。呢一步仍屬實驗室示範，有助朝向長距量子通訊，但不是量子網絡已經商用，亦不是量子互聯網已經建成。論文發表於 *Science Advances*，DOI 10.1126/sciadv.aeh0530，2026 年 12 月 4 日刊出。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122131727835337526&id=61590125804782",
+      "source_url": "https://phys.org/news/2026-12-midpoint-amplifier-key-barrier-distance.html",
+      "status": "published",
+      "tags": [
+        "中繼放大器",
+        "量子通訊",
+        "格里菲斯大學"
+      ]
+    },
+    {
+      "id": "2026-12-05-04-cern",
+      "date": "2026-12-05",
+      "title": "【歐洲核子研究中心物理學家首次瞥見50年前預測嘅奇特「量子穿隧」現象證據】",
+      "summary": "歐洲核子研究中心（CERN）ATLAS 團隊喺大型強子對撞機（LHC）13 TeV 質子對撞數據入面，見到與量子色動力學（QCD）瞬子（instanton）／量子穿隧（quantum tunneling）相符嘅 3.5σ 過剩。呢個仍屬尚未經同行評審嘅提示，未達 5σ 發現門檻；「首次瞥見證據」並不是已經完全證實呢種現象。研究以預印本形式放上 arXiv（編號 2611.22092v2，2026 年 11 月 17 日），尚未有期刊 DOI。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122131725957337526&id=61590125804782",
+      "source_url": "https://www.livescience.com/physics-mathematics/particle-physics/cern-physicists-glimpse-first-evidence-of-instantons-bizarre-quantum-tunneling-events-predicted-50-years-ago",
+      "status": "published",
+      "tags": [
+        "瞬子",
+        "量子穿隧",
+        "CERN"
+      ]
+    },
+    {
       "id": "2026-12-05-16",
       "date": "2026-12-05",
       "title": "【研究人員研發出巨型原子，重塑光與物質嘅交互方式】",
