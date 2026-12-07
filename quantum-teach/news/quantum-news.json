@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "items": [
+    {
+      "id": "2026-12-07-07",
+      "date": "2026-12-07",
+      "title": "【兩個量子線索或破解高溫超導之謎】",
+      "summary": "中國科學技術大學（USTC）同南方科技大學（SUSTech）團隊，喺鎳基超導薄膜之中，首次觀察到無節點超導能隙（nodeless superconducting gap），以及電子－玻色子耦合（electron-boson coupling）嘅線索。呢兩條係理解高溫超導機制嘅進展，不是已經破解高溫超導之謎，更唔係已經實現室溫超導。論文發表於 *Science*，DOI 10.1126/science.adw8329，2026 年 6 月 25 日刊出。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122131997163337526&id=61590125804782",
+      "source_url": "https://www.sciencedaily.com/releases/2026/11/261130075038.htm",
+      "status": "published",
+      "tags": [
+        "鎳基超導",
+        "無節點超導能隙",
+        "中國科學技術大學"
+      ]
+    },
     {
       "id": "2026-12-05-18",
       "date": "2026-12-05",
