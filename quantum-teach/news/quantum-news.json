@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "items": [
+    {
+      "id": "2026-12-10-14",
+      "date": "2026-12-10",
+      "title": "【麻省理工學院物理學家將一個出乎意料嘅大物體推向量子世界嘅邊緣】",
+      "summary": "麻省理工學院（MIT）等機構研究人員，包括 Vivishek Sudhir 同 Nergis Mavalvala，只透過精確測量一根約 70 微米懸臂樑（cantilever）嘅運動，將呢個平時按經典物理行事嘅物體製備成接近純量子態。物體長約一根頭髮闊度，規模約為之前奈米小珠 1,000 倍。處理後仍然剩低最後幾個量子，未到真正基態；這係日後探究量子與引力交界嘅起步，目前唔等於已解決量子引力（quantum gravity）。論文發表於 *Nature Physics*，DOI 10.1038/s41567-026-03537-4，2026 年 12 月 7 日線上刊出。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122132380947337526&id=61590125804782",
+      "source_url": "https://www.sciencedaily.com/releases/2026/12/261207182454.htm",
+      "status": "published",
+      "tags": [
+        "懸臂樑",
+        "條件壓縮",
+        "量子基態",
+        "MIT"
+      ]
+    },
+    {
+      "id": "2026-12-10-13",
+      "date": "2026-12-10",
+      "title": "【在二維材料中發現嘅隱藏量子態，或提供另一種儲存資訊嘅方式】",
+      "summary": "加州大學河濱分校（University of California, Riverside，UCR）物理學家 Nathaniel Gabor、Chun Hung Lui 領導嘅團隊，觀察到二維材料激子（exciton）系統中首個明確嘅 2p 軌域狀態（2p orbital state）證據。團隊對雙層二硫化鉬（bilayer molybdenum disulfide，MoS₂）器件施加電場，令光學暗嘅 2p 層間激子（interlayer exciton）變得可偵測。原則上這些狀態或可提供儲存或操控量子資訊嘅新方式，但仍需要進一步研究；目前唔等於已做成儲存器件或量子電腦。論文發表於 *Nature Physics*，DOI 10.1038/s41567-026-03536-5，2026 年 12 月 8 日線上刊出。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122132380611337526&id=61590125804782",
+      "source_url": "https://phys.org/news/2026-12-hidden-quantum-state-2d-materials.html",
+      "status": "published",
+      "tags": [
+        "二維材料",
+        "激子",
+        "2p 軌域狀態",
+        "UCR"
+      ]
+    },
     {
       "id": "2026-12-08-12",
       "date": "2026-12-08",
