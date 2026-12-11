@@ -1,6 +1,66 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "items": [
+    {
+      "id": "2026-12-11-23",
+      "date": "2026-12-11",
+      "title": "【宇宙中最幽靈般嘅粒子揭示了量子物理嘅一個隱藏極限】",
+      "summary": "麻省理工學院（MIT）物理學家 Wolfgang Ketterle 同博士後研究員，用理論計算指出擬議嘅中微子激光（neutrino laser）唔可行，並排除一個類似嘅伽瑪射線提案。兩個獨立障礙：原子反衝約相當於 Mach 10，令玻色－愛因斯坦凝聚失去對已發射中微子嘅「記憶」；中微子係費米子，留下嘅印記會抑制同一方向進一步發射。兩篇論文都係理論結論，未有實驗直接驗證。均發表於 *Physical Review Letters* 第 137 卷第 10 期，DOI 10.1103/8x7k-rwx2 同 10.1103/rnx6-wqpf。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122132571447337526&id=61590125804782",
+      "source_url": "https://www.sciencedaily.com/releases/2026/12/261207182505.htm",
+      "status": "published",
+      "tags": [
+        "中微子",
+        "中微子激光",
+        "玻色－愛因斯坦凝聚",
+        "MIT"
+      ]
+    },
+    {
+      "id": "2026-12-11-22",
+      "date": "2026-12-11",
+      "title": "【在預選地點製造近紅外單光子源，標誌著邁向量子通訊嘅新一步】",
+      "summary": "立陶宛物理科學與技術中心（FTMC）量子光電子學組，由 Tadas Paulauskas 領導，首次展示可以喺六方氮化硼（hexagonal boron nitride，hBN）晶體中預先決定嘅位置，製造近紅外（near-infrared，NIR）單光子源。做法係超短激光脈衝刻點，再經氧氣退火；光子關聯測量確認單光子發射，窄譜線延伸至最長 1 微米。「首次」指可以預選位置，唔係首次造出近紅外單光子源。這係邁向整合入光子電路同量子通訊器件嘅一步，目前未成器件。論文題為 *Site-selective activation of near-infrared emitters in hBN*，發表於 *2D Materials*，DOI 10.1088/2053-1583/aec56f。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122132571267337526&id=61590125804782",
+      "source_url": "https://phys.org/news/2026-12-nir-photon-sources-preselected-quantum.html",
+      "status": "published",
+      "tags": [
+        "單光子",
+        "近紅外",
+        "六方氮化硼",
+        "量子通訊"
+      ]
+    },
+    {
+      "id": "2026-12-11-31",
+      "date": "2026-12-11",
+      "title": "【世界首例：實現自由電子與光子之間嘅量子糾纏】",
+      "summary": "德國馬克斯·普朗克多學科科學研究所同哥廷根大學團隊，用透射電子顯微鏡令單個自由電子同佢發出嘅光子產生量子糾纏，並直接測量。測量態保真度 0.543，高於 0.5，以五個標準差越過門檻。維也納工業大學（TU Wien）團隊同期用另一方法做到同一成果。低損傷成像同量子增強成像仍屬長遠展望。兩篇論文都刊於 *Nature Physics*，DOI 10.1038/s41567-026-03508-9 同 10.1038/s41567-026-03506-x。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122132568369337526&id=61590125804782",
+      "source_url": "https://www.sciencealert.com/world-first-quantum-entanglement-achieved-between-a-free-electron-and-a-photon",
+      "status": "published",
+      "tags": [
+        "量子糾纏",
+        "自由電子",
+        "光子",
+        "電子顯微鏡"
+      ]
+    },
+    {
+      "id": "2026-12-11-30",
+      "date": "2026-12-11",
+      "title": "【表面量子位元：新型量子感測器更接近目標】",
+      "summary": "芝加哥大學普利茲克分子工程學院同西北大學研究者，製成直接坐喺六方氮化硼表面嘅並五苯分子量子位元（molecular qubit）。經氘化同噪音屏蔽脈衝之後，低溫相干時間達 214 微秒，相若鑽石淺層氮空位中心；室溫可以運作，但時間較短。「首次」指可用光學讀取嘅分子量子位元，首次毋須三維宿主晶體而喺表面運作。尚未成為商用感測器。論文題為 *A surface-scaffolded molecular qubit*，刊於 *Nature Nanotechnology*，DOI 10.1038/s41565-026-02324-9。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122132567823337526&id=61590125804782",
+      "source_url": "https://phys.org/news/2026-12-surface-qubit-quantum-sensor-closer.html",
+      "status": "published",
+      "tags": [
+        "表面量子位元",
+        "量子感測器",
+        "並五苯",
+        "六方氮化硼"
+      ]
+    },
     {
       "id": "2026-12-10-14",
       "date": "2026-12-10",
