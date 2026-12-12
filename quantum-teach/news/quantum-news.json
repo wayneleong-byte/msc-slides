@@ -1,6 +1,35 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "items": [
+    {
+      "id": "2026-12-12-26",
+      "date": "2026-12-12",
+      "title": "【混亂嘅量子系統或許能製造出最精準嘅計時器】",
+      "summary": "馬里蘭大學巴爾的摩郡分校（University of Maryland, Baltimore County）Sebastian Deffner 團隊，推導出局域量子費雪資訊（quantum Fisher information）與資訊擾混（scrambling）度量變化率之間嘅數學關係。模擬短糾纏量子自旋鏈顯示，接近量子相變、資訊擾混最快時，鏈中第一個自旋對時間最敏感。研究仍屬理論推導同模擬，未有實驗，亦未顯示優於現有量子鐘，所以標題保留「或許」。論文題為 *Quantum timekeeping and the dynamics of scrambling in critical systems*，刊於 *Physical Review Letters*，DOI 10.1103/lbvb-c8m9。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122132683569337526&id=61590125804782",
+      "source_url": "https://phys.org/news/2026-12-chaotic-quantum-precise-stopwatches.html",
+      "status": "published",
+      "tags": [
+        "量子混沌",
+        "量子計時",
+        "量子相變",
+        "資訊擾混"
+      ]
+    },
+    {
+      "id": "2026-12-12-25",
+      "date": "2026-12-12",
+      "title": "【一位物理學家打造了一把量子吉他——還用它來演奏重金屬音樂】",
+      "summary": "物理學家 Bob Coecke 製成量子結他（Quantum Guitar），演奏者用腳轉動同測量一個量子位元（qubit），再由合成器 Actias 按量子態合成聲音。作品「Bell」以演奏規則模仿糾纏，並非使用真正物理糾纏嘅量子位元。目前只用一個量子位元；與量子公司 Quandela 合作嘅多樂手演出仍屬計劃。論文題為 *A Quantum Guitar*，刊於 *The European Physical Journal Special Topics*，DOI 10.1140/epjs/s11734-026-02616-0。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122132683197337526&id=61590125804782",
+      "source_url": "https://www.sciencealert.com/a-physicist-has-built-a-quantum-guitar-and-hes-using-it-to-play-metal",
+      "status": "published",
+      "tags": [
+        "量子結他",
+        "量子位元",
+        "量子音樂"
+      ]
+    },
     {
       "id": "2026-12-11-23",
       "date": "2026-12-11",
