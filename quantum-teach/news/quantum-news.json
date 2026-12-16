@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-16",
   "items": [
+    {
+      "id": "2026-12-16-29",
+      "date": "2026-12-16",
+      "title": "【科學家以雷射轟擊超導體，解開長達40年嘅量子之謎】",
+      "summary": "Flatiron Institute（熨斗研究所）Olivier Gingras 同同事，用超快雷射光干擾銅氧化物超導體（cuprates）嘅超導態，迫使佢同 pseudogap（贗能隙）態短暫共存。結果強烈顯示兩個態係獨立而且互相競爭。若能抑制贗能隙，或者有助超導體將來喺較高溫度運作，但未代表呢個四十年謎團已經完全破解，亦未代表已經實現高溫超導。論文題為 *Light-induced asymmetric pseudogap below the critical temperature in cuprates*，刊於 *Nature Physics*（自然物理學），DOI 10.1038/s41567-026-03446-6。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122133120051337526&id=61590125804782",
+      "source_url": "https://www.livescience.com/physics-mathematics/particle-physics/scientists-zapped-a-superconductor-with-lasers-solving-a-40-year-old-quantum-mystery",
+      "status": "published",
+      "tags": [
+        "超導體",
+        "銅氧化物",
+        "贗能隙",
+        "量子"
+      ]
+    },
     {
       "id": "2026-12-12-26",
       "date": "2026-12-12",
