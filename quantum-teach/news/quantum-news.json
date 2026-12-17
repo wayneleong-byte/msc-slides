@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "items": [
+    {
+      "id": "2026-12-17-31",
+      "date": "2026-12-17",
+      "title": "【高溫超導性：三層結構系統中嘅良性合作】",
+      "summary": "SISSA（國際高等研究院）團隊研究銅氧化物高溫超導體嘅 trilayer（三層）結構，解釋內層銅－氧平面有利 Cooper pairing（庫柏對形成），外層提供更強 phase coherence（相位相干），層間耦合令兩種性質互補，解釋點解三層堆疊傾向有較高臨界溫度。材料臨界溫度約 100 K（約零下 173°C），仍遠低室溫；呢項工作係解釋機制，唔係宣布室溫超導。論文題為 *Coherence and pairing enhancement in a trilayer cuprate with layer-selective charge order*，刊於 *Nature Communications*（自然通訊），DOI 10.1038/s41467-026-78722-3。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122133273435337526&id=61590125804782",
+      "source_url": "https://phys.org/news/2026-12-high-temperature-superconductivity-virtuous-cooperation.html",
+      "status": "published",
+      "tags": [
+        "高溫超導",
+        "銅氧化物",
+        "庫柏對",
+        "量子相干"
+      ]
+    },
+    {
+      "id": "2026-12-17-30",
+      "date": "2026-12-17",
+      "title": "【新型超導體可在接近零攝氏度下運作】",
+      "summary": "三個獨立團隊於 *Nature*（自然）報告相似結果：一種由鑭、鈧同氫組成嘅材料，喺鑽石壓砧極高壓下，無電阻導電溫度創新高，約達 270 K（約零下 3°C，接近水嘅冰點），高過舊紀錄鑭－氫化合物約 250 K；其中 Guangtao Liu 團隊有時見到高達約 287 K（約 14°C）。材料仍需極高壓，唔係室溫或可即裝入電網嘅實用材料。論文 DOI 包括 10.1038/s41586-026-11438-y、10.1038/s41586-026-11437-z 同 10.1038/s41586-026-11367-w。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=122133273315337526&id=61590125804782",
+      "source_url": "https://www.sciencenews.org/article/superconductor-zero-degrees-celsius",
+      "status": "published",
+      "tags": [
+        "超導體",
+        "高壓超導",
+        "鑭鈧氫",
+        "物理"
+      ]
+    },
     {
       "id": "2026-12-16-29",
       "date": "2026-12-16",
