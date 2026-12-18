@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "items": [
+    {
+      "id": "2026-12-19-20",
+      "date": "2026-12-19",
+      "title": "【極低温技術新突破，為連接多部量子電腦鋪路】",
+      "summary": "瑞典 Chalmers University of Technology（查爾姆斯理工大學）研究人員，首次顯示新型 optomechanical crystal（光力學晶體）喺接近絕對零度嘅極低溫下，仍然以非常低嘅雜訊運作。元件對 thermo-optic effect（熱光效應）嘅抵抗力接近舊設計嘅 100 倍，並可處理高超過 3,000 倍嘅光能量。呢項進展為連接多部量子電腦鋪路，但仍然係一步，未代表量子網絡或量子互聯網已經建成。論文題為 *Optomechanical crystal in light-resilient quantum ground state*，刊於 Nature Communications，DOI 10.1038/s41467-026-79092-6。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0iPLyvhDzVHASQErnHGtiHmf2Qzd6NoS2cJBmcBJbgYyzaZhFULxeytfBdq7cVjjdl&id=61590125804782",
+      "source_url": "https://phys.org/news/2026-12-extreme-cold-advance-paves-interconnected.html",
+      "status": "published",
+      "tags": [
+        "量子電腦",
+        "量子網絡",
+        "光力學晶體",
+        "極低溫"
+      ]
+    },
     {
       "id": "2026-12-17-31",
       "date": "2026-12-17",
