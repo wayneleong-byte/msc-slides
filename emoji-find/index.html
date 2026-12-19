@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- 混合飄飄：emoji ＋ 加數 ＋ 英文生字，單一自含 HTML 遊戲 -->
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <title>表情捉迷藏</title>
+  <title>混合飄飄</title>
   <style>
     :root {
       --bg: #f4efe6;
@@ -17,6 +18,7 @@
       --bad: #b42318;
       --line: #e4d8c8;
       --target: 48px;
+      --item-font: 1.5rem;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -26,10 +28,7 @@
       color: var(--ink);
       font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     }
-    body {
-      min-height: 100dvh;
-      overflow: hidden;
-    }
+    body { min-height: 100dvh; overflow: hidden; }
     button {
       font: inherit;
       min-width: 44px;
@@ -37,14 +36,12 @@
       border: 0;
       border-radius: 14px;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
-    button:focus-visible {
-      outline: 3px solid #1d4ed8;
-      outline-offset: 2px;
-    }
+    button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
     .screen {
       display: none;
-      min-height: 100dvh;
+      height: 100dvh;
       padding:
         max(16px, env(safe-area-inset-top, 0px))
         max(16px, env(safe-area-inset-right, 0px))
@@ -54,43 +51,48 @@
     .screen.is-on { display: flex; flex-direction: column; }
     .home, .result, .between {
       justify-content: center;
+      justify-content: safe center;
       align-items: stretch;
-      gap: 14px;
+      gap: 12px;
       max-width: 28rem;
       margin: 0 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     h1, h2 { margin: 0; line-height: 1.25; }
     h1 { font-size: clamp(1.8rem, 1.2rem + 4vw, 2.4rem); text-align: center; }
-    h2 { font-size: clamp(1.5rem, 1.1rem + 3vw, 2rem); text-align: center; }
+    h2 { font-size: clamp(1.4rem, 1.1rem + 3vw, 2rem); text-align: center; }
     .pair {
       display: flex;
       justify-content: center;
-      gap: 18px;
-      font-size: 4rem;
+      align-items: center;
+      gap: 16px;
+      font-size: 2.6rem;
       line-height: 1;
+      font-weight: 700;
+      color: var(--accent);
     }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 14px 16px;
+      padding: 12px 14px;
     }
-    .card p { margin: 0.35em 0; color: var(--muted); line-height: 1.5; }
+    .card p { margin: 0.35em 0; color: var(--muted); line-height: 1.5; font-size: 0.96rem; }
     .card strong { color: var(--ink); }
-    .primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
-      padding: 12px 16px;
+    .card h3 { margin: 0.2em 0 0.3em; font-size: 1.02rem; }
+    .order {
+      margin: 0.2em 0;
+      padding-left: 1.4em;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
     }
-    .ghost {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      font-weight: 700;
-      padding: 12px 16px;
-    }
+    .order b { color: var(--ink); }
+    .primary { background: var(--accent); color: var(--accent-ink); font-weight: 700; padding: 12px 16px; }
+    .ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); font-weight: 700; padding: 12px 16px; }
     .play { padding: 0; }
+
     .hud {
       flex: 0 0 auto;
       display: grid;
@@ -101,33 +103,55 @@
         max(10px, env(safe-area-inset-right, 0px))
         8px
         max(10px, env(safe-area-inset-left, 0px));
-      background: #fffaf3;
+      background: var(--card);
       border-bottom: 1px solid var(--line);
     }
-    .hud-main { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+    .hud-main { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
     .chip {
       background: #f3eadc;
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       white-space: nowrap;
     }
     .chip b { font-variant-numeric: tabular-nums; }
-    .target-line {
+    .hud-actions { display: flex; gap: 6px; align-items: start; }
+    .hud-actions button { background: #efe4d4; color: var(--ink); padding: 0 12px; font-size: 0.95rem; }
+    .question-line {
       grid-column: 1 / -1;
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 1rem;
+      flex-wrap: wrap;
+      gap: 2px 10px;
+      padding-top: 4px;
+      border-top: 1px solid var(--line);
+      min-height: 48px;
     }
-    .target-face { font-size: 1.8rem; line-height: 1; }
-    .hud-actions { display: flex; gap: 6px; align-items: start; }
-    .hud-actions button {
-      background: #efe4d4;
-      color: var(--ink);
-      padding: 0 12px;
-      font-size: 0.95rem;
+    .q-label { font-size: 0.88rem; color: var(--muted); white-space: nowrap; }
+    .q-text {
+      font-size: clamp(2.2rem, 1.3rem + 6vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
+    .q-text.is-word {
+      font-family: "Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif;
+      letter-spacing: 0.12em;
+    }
+    .q-zh {
+      font-size: clamp(1.5rem, 1rem + 3vw, 2rem);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .q-face { display: inline-block; width: 46px; height: 46px; line-height: 0; }
+    .q-face[hidden] { display: none; }
+    .q-facename { display: none; }
+    .face { width: 100%; height: 100%; display: block; pointer-events: none; }
+    .pair-face { display: inline-block; width: 52px; height: 52px; }
+    .emoji .face { width: 88%; height: 88%; }
+    .q-hint { font-size: 0.88rem; color: var(--muted); }
     .arena {
       position: relative;
       flex: 1 1 auto;
@@ -155,13 +179,34 @@
       user-select: none;
       -webkit-user-select: none;
     }
-    .emoji.found {
-      background: rgba(31, 122, 77, 0.18);
-      box-shadow: inset 0 0 0 3px var(--good);
+    .emoji.found { background: rgba(31, 122, 77, 0.18); box-shadow: inset 0 0 0 3px var(--good); }
+    .emoji.miss { background: rgba(180, 35, 24, 0.16); }
+    .float-item {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 250, 243, 0.95);
+      box-shadow: 0 1px 3px rgba(42, 36, 51, 0.12);
+      color: var(--ink);
+      font-size: var(--item-font);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      white-space: nowrap;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .emoji.miss {
-      background: rgba(180, 35, 24, 0.16);
-    }
+    .float-item.is-letter { font-family: "Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif; }
+    .float-item.found { background: rgba(31, 122, 77, 0.2); box-shadow: inset 0 0 0 3px var(--good); }
+    .float-item.miss { background: rgba(180, 35, 24, 0.18); box-shadow: inset 0 0 0 3px var(--bad); }
     .toast {
       position: absolute;
       left: 50%;
@@ -174,6 +219,7 @@
       font-size: 0.95rem;
       pointer-events: none;
       opacity: 0;
+      z-index: 3;
     }
     .toast.show { opacity: 1; }
     .paused-banner {
@@ -184,30 +230,38 @@
       background: rgba(244, 239, 230, 0.72);
       font-size: 1.4rem;
       font-weight: 700;
+      z-index: 2;
     }
     .arena.is-paused .paused-banner { display: grid; }
-    .big-emoji { text-align: center; font-size: 4.2rem; line-height: 1; }
-    .rotate-note {
-      display: none;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    @media (orientation: landscape) and (max-height: 500px) {
-      .rotate-note { display: block; }
+    .big-emoji { text-align: center; font-size: 4rem; line-height: 1; }
+    .rotate-note { display: none; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    @media (orientation: landscape) and (max-height: 500px) { .rotate-note { display: block; } }
+    @media (prefers-reduced-motion: reduce) {
+      .float-item, .emoji { transition: none; }
     }
   </style>
 </head>
 <body>
-  <section id="home" class="screen home is-on" aria-labelledby="home-title">
-    <div class="pair" aria-hidden="true"><span>😕</span><span>🙁</span></div>
-    <h1 id="home-title">表情捉迷藏</h1>
+  <section id="home" class="screen home is-on" aria-labelledby="homeTitle">
+    <div class="pair" aria-hidden="true"><span class="pair-face"><svg class="face" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="#f6c445" stroke="#c8901a" stroke-width="2"/><path d="M17 21 L27 23" stroke="#5a3b0a" stroke-width="2.6" stroke-linecap="round"/><path d="M47 21 L37 23" stroke="#5a3b0a" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="28" r="3.2" fill="#3b2a10"/><circle cx="41" cy="28" r="3.2" fill="#3b2a10"/><path d="M24 44 Q32 42.5 40 44" stroke="#5a3b0a" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></span><span class="pair-face"><svg class="face" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="#f6c445" stroke="#c8901a" stroke-width="2"/><path d="M17 21 L27 23" stroke="#5a3b0a" stroke-width="2.6" stroke-linecap="round"/><path d="M47 21 L37 23" stroke="#5a3b0a" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="28" r="3.2" fill="#3b2a10"/><circle cx="41" cy="28" r="3.2" fill="#3b2a10"/><path d="M24 45 Q32 40.5 40 45" stroke="#5a3b0a" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></span><span>7+5</span><span>c?t</span></div>
+    <h1 id="homeTitle">混合飄飄</h1>
     <div class="card">
-      <p>畫面會飄住好多 <strong>😕</strong> 同 <strong>🙁</strong>。每關會隨機揀一款做多數，你要搵出少數嗰款。</p>
-      <p><strong>第一關</strong>：限時 2 分鐘，點中 3 個少數表情。點錯只得 5 次。</p>
-      <p><strong>第二關</strong>：限時 90 秒，點中 5 個，點錯只得 4 次，飄得再快啲、再密啲。</p>
-      <p><strong>第三關</strong>：限時 60 秒，點中 7 個，點錯只得 3 次，最快最密。</p>
-      <p>過晒三關就完成。時間用完，或者點錯次數用完，就當輸。</p>
+      <p>三種玩法<strong>輪流出現</strong>：先 emoji，再到加數，再到英文生字，然後重複。一共 <strong>9 段</strong>，全部過晒先算完成。</p>
+      <p><strong>表情臉</strong>：畫面飄住好多兩款自己畫嘅黃色臉（唔用手機系統 emoji，iOS、Android、鴻蒙都一樣）。兩款幾乎一樣，只係<strong>嘴角</strong>唔同：一款嘴角只係輕微向下，另一款嘴角向下彎得多啲。每關隨機揀一款做多數，你要搵出少數嗰款。</p>
+      <p><strong>➕ 加數</strong>：大字顯示加法題（和唔大過 20），點中飄住嘅正確答案。冇特別關。</p>
+      <p><strong>🔤 英文生字</strong>：大字顯示缺一個字母嘅拼寫，缺嘅用 <strong>?</strong> 代替，旁邊有中文意思。畫面飄住 26 個英文字母 a–z，點中缺少嗰個字母。</p>
+      <ol class="order">
+        <li><b>emoji 第 1 關</b>：120 秒，搵 3 個，可錯 5 次</li>
+        <li><b>加數 第 1 關</b>：兩個加數，120 秒，答啱 3 題，可錯 5 次</li>
+        <li><b>英文 第 1 組</b>：90 秒，答啱 3 題，可錯 5 次</li>
+        <li><b>emoji 第 2 關</b>：90 秒，搵 5 個，可錯 4 次</li>
+        <li><b>加數 第 2 關</b>：兩或三個加數，90 秒，答啱 5 題，可錯 4 次</li>
+        <li><b>英文 第 2 組</b>：75 秒，答啱 5 題，可錯 4 次</li>
+        <li><b>emoji 第 3 關</b>：60 秒，搵 7 個，可錯 3 次</li>
+        <li><b>加數 第 3 關</b>：三個加數，75 秒，答啱 6 題，可錯 3 次</li>
+        <li><b>英文 第 3 組</b>：60 秒，答啱 6 題，可錯 3 次</li>
+      </ol>
+      <p>時間或者可錯次數用完就當輸，可以重試嗰一段。</p>
     </div>
     <button class="primary" id="startBtn" type="button">開始遊戲</button>
     <p class="rotate-note">請將手機轉直，用直向玩。</p>
@@ -216,15 +270,20 @@
   <section id="play" class="screen play" aria-label="遊戲畫面">
     <div class="hud">
       <div class="hud-main">
-        <span class="chip">第 <b id="levelNum">1</b> 關</span>
+        <span class="chip" id="segChip">第 1/9 段</span>
+        <span class="chip" id="kindChip">emoji 第 1 關</span>
         <span class="chip">時間 <b id="timeLeft">2:00</b></span>
-        <span class="chip">搵到 <b id="foundNum">0</b>/<b id="needNum">3</b></span>
+        <span class="chip"><span id="foundLabel">搵到</span> <b id="foundNum">0</b>/<b id="needNum">3</b></span>
         <span class="chip">仲可以錯 <b id="missLeft">5</b> 次</span>
       </div>
-      <div class="hud-actions">
-        <button id="pauseBtn" type="button">暫停</button>
+      <div class="hud-actions"><button id="pauseBtn" type="button">暫停</button></div>
+      <div class="question-line" id="questionLine">
+        <span class="q-label" id="questionLabel">要搵嘅係</span>
+        <span class="q-face" id="questionFace" role="img" aria-label="目標臉"></span><span class="q-facename" id="questionFaceName" hidden></span>
+        <strong class="q-text" id="questionText"></strong>
+        <span class="q-zh" id="questionZh"></span>
+        <span class="q-hint" id="questionHint"></span>
       </div>
-      <div class="target-line">要搵嘅係 <span class="target-face" id="targetFace">🙁</span><strong id="targetName" hidden>🙁</strong></div>
     </div>
     <div class="arena" id="arena">
       <div class="paused-banner" id="pausedBanner">已暫停</div>
@@ -236,14 +295,14 @@
     <div class="big-emoji" aria-hidden="true">🎉</div>
     <h2 id="betweenTitle">過關</h2>
     <div class="card"><p id="betweenText"></p></div>
-    <button class="primary" id="nextBtn" type="button">下一關</button>
+    <button class="primary" id="nextBtn" type="button">下一段</button>
     <button class="ghost" id="betweenHomeBtn" type="button">返回首頁</button>
   </section>
 
   <section id="win" class="screen result" aria-labelledby="winTitle">
     <div class="big-emoji" aria-hidden="true">🏆</div>
     <h2 id="winTitle">恭喜你！</h2>
-    <div class="card"><p>三關都過晒。😕 同 🙁 都難唔到你，做得好好。</p></div>
+    <div class="card"><p>9 段都過晒！emoji、加法同英文生字都難唔到你，做得好好。</p></div>
     <button class="primary" id="winAgainBtn" type="button">再玩一次</button>
     <button class="ghost" id="winHomeBtn" type="button">返回首頁</button>
   </section>
@@ -252,17 +311,41 @@
     <div class="big-emoji" aria-hidden="true">💪</div>
     <h2 id="loseTitle">唔緊要，再嚟過</h2>
     <div class="card"><p id="loseText">今次未過到，但你好接近。休息一陣，再試多次就得。</p></div>
-    <button class="primary" id="retryBtn" type="button">重試呢一關</button>
+    <button class="primary" id="retryBtn" type="button">重試呢一段</button>
     <button class="ghost" id="loseHomeBtn" type="button">返回首頁</button>
   </section>
 
   <script>
-    const FACES = ["😕", "🙁"];
-    const LEVELS = [
-      { level: 1, seconds: 120, need: 3, misses: 5, total: 42, minority: 5, speed: 28, size: 52 },
-      { level: 2, seconds: 90, need: 5, misses: 4, total: 58, minority: 8, speed: 46, size: 48 },
-      { level: 3, seconds: 60, need: 7, misses: 3, total: 74, minority: 10, speed: 68, size: 44 }
+    "use strict";
+    const FACE_SVG = { A: '<svg class="face" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="#f6c445" stroke="#c8901a" stroke-width="2"/><path d="M17 21 L27 23" stroke="#5a3b0a" stroke-width="2.6" stroke-linecap="round"/><path d="M47 21 L37 23" stroke="#5a3b0a" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="28" r="3.2" fill="#3b2a10"/><circle cx="41" cy="28" r="3.2" fill="#3b2a10"/><path d="M24 44 Q32 42.5 40 44" stroke="#5a3b0a" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>', B: '<svg class="face" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29" fill="#f6c445" stroke="#c8901a" stroke-width="2"/><path d="M17 21 L27 23" stroke="#5a3b0a" stroke-width="2.6" stroke-linecap="round"/><path d="M47 21 L37 23" stroke="#5a3b0a" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="28" r="3.2" fill="#3b2a10"/><circle cx="41" cy="28" r="3.2" fill="#3b2a10"/><path d="M24 45 Q32 40.5 40 45" stroke="#5a3b0a" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>' };
+    const FACE_NAME = { A: "嘴角輕微向下", B: "嘴角向下彎得多啲" };
+    const FACES = ["A", "B"];
+    // 9 段：emoji → 加數 → 英文，重複三次
+    const SEGMENTS = [
+      { kind: "emoji", sub: 1, seconds: 120, need: 3, misses: 5, total: 42, minority: 5, speed: 28, size: 52 },
+      { kind: "add",   sub: 1, seconds: 120, need: 3, misses: 5, terms: 2, total: 30, correct: 2, cols: 5, itemW: 56, itemH: 56, font: 1.6, speed: 22 },
+      { kind: "en",    sub: 1, seconds: 90,  need: 3, misses: 5, size: 42, speed: 20 },
+      { kind: "emoji", sub: 2, seconds: 90,  need: 5, misses: 4, total: 58, minority: 8, speed: 46, size: 48 },
+      { kind: "add",   sub: 2, seconds: 90,  need: 5, misses: 4, terms: "mix", total: 36, correct: 2, cols: 5, itemW: 52, itemH: 52, font: 1.45, speed: 30 },
+      { kind: "en",    sub: 2, seconds: 75,  need: 5, misses: 4, size: 40, speed: 28 },
+      { kind: "emoji", sub: 3, seconds: 60,  need: 7, misses: 3, total: 74, minority: 10, speed: 68, size: 44 },
+      { kind: "add",   sub: 3, seconds: 75,  need: 6, misses: 3, terms: 3, total: 42, correct: 2, cols: 6, itemW: 48, itemH: 48, font: 1.3, speed: 38 },
+      { kind: "en",    sub: 3, seconds: 60,  need: 6, misses: 3, size: 40, speed: 34 }
     ];
+    const KIND_NAME = { emoji: "emoji", add: "加數", en: "英文" };
+
+    // 小一英文生字：[單字, 中文, 缺嘅位置]
+    const WORDS = {
+      1: [["cat","貓",1],["dog","狗",1],["pig","豬",1],["sun","太陽",1],["bag","袋",1],["pen","筆",1],
+          ["hat","帽",0],["cup","杯",1],["egg","雞蛋",1],["bus","巴士",1],["box","盒",1],["ant","螞蟻",1],
+          ["bee","蜜蜂",2],["cow","牛",1],["red","紅色",0],["bed","床",1],["leg","腳",1],["hen","母雞",1]],
+      2: [["book","書",1],["bird","鳥",2],["fish","魚",1],["duck","鴨",2],["milk","牛奶",1],["cake","蛋糕",1],
+          ["ball","球",1],["moon","月亮",1],["star","星星",2],["tree","樹",2],["hand","手",1],["nose","鼻",1],
+          ["blue","藍色",2],["shoe","鞋",2],["frog","青蛙",2],["lion","獅子",1],["bear","熊",1],["rain","雨",2]],
+      3: [["apple","蘋果",1],["green","綠色",2],["black","黑色",3],["white","白色",2],["water","水",1],["bread","麵包",2],
+          ["tiger","老虎",1],["horse","馬",1],["chair","椅子",2],["table","桌子",1],["happy","開心",1],["pencil","鉛筆",2],
+          ["banana","香蕉",3],["monkey","猴子",1],["rabbit","兔子",1],["orange","橙",2],["yellow","黃色",1],["flower","花",2]]
+    };
 
     const screens = {
       home: document.getElementById("home"),
@@ -273,11 +356,10 @@
     };
     const arena = document.getElementById("arena");
     const toast = document.getElementById("toast");
+    const $ = (id) => document.getElementById(id);
 
-    let levelIndex = 0;
+    let segIndex = 0;
     let items = [];
-    let target = "🙁";
-    let majority = "😕";
     let found = 0;
     let missesLeft = 5;
     let timeLeft = 120;
@@ -286,112 +368,261 @@
     let raf = 0;
     let lastTs = 0;
     let toastTimer = 0;
+    let pendingNext = 0;
+    // emoji
+    let target = "B", majority = "A";
+    // add / en
+    let contents = [];
+    let answer = "";
+    let lastWord = "";
 
-    function show(name) {
-      Object.entries(screens).forEach(([key, el]) => {
-        el.classList.toggle("is-on", key === name);
-      });
+    function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
     }
-
+    function show(name) {
+      Object.entries(screens).forEach(([key, el]) => el.classList.toggle("is-on", key === name));
+    }
     function formatTime(sec) {
       const s = Math.max(0, Math.ceil(sec));
-      const m = Math.floor(s / 60);
-      const r = String(s % 60).padStart(2, "0");
-      return m + ":" + r;
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
     }
+    function segName(cfg) {
+      return KIND_NAME[cfg.kind] + (cfg.kind === "en" ? " 第 " : " 第 ") + cfg.sub + (cfg.kind === "en" ? " 組" : " 關");
+    }
+    function segNo(i) { return "第 " + (i + 1) + "/9 段"; }
 
     function updateHud() {
-      const cfg = LEVELS[levelIndex];
-      document.getElementById("levelNum").textContent = String(cfg.level);
-      document.getElementById("timeLeft").textContent = formatTime(timeLeft);
-      document.getElementById("foundNum").textContent = String(found);
-      document.getElementById("needNum").textContent = String(cfg.need);
-      document.getElementById("missLeft").textContent = String(missesLeft);
-      document.getElementById("targetFace").textContent = target;
-      document.getElementById("targetName").textContent = target;
+      const cfg = SEGMENTS[segIndex];
+      $("segChip").textContent = segNo(segIndex);
+      $("kindChip").textContent = segName(cfg);
+      $("timeLeft").textContent = formatTime(timeLeft);
+      $("foundNum").textContent = String(found);
+      $("needNum").textContent = String(cfg.need);
+      $("missLeft").textContent = String(missesLeft);
+      $("foundLabel").textContent = cfg.kind === "emoji" ? "搵到" : "答啱";
+      const face = $("questionFace"), text = $("questionText"), zh = $("questionZh");
+      face.hidden = cfg.kind !== "emoji";
+      $("questionFaceName").hidden = cfg.kind !== "emoji";
+      text.hidden = cfg.kind === "emoji";
+      zh.hidden = cfg.kind !== "en";
+      text.classList.toggle("is-word", cfg.kind === "en");
+      if (cfg.kind === "emoji") {
+        $("questionLabel").textContent = "要搵嘅係";
+        face.innerHTML = FACE_SVG[target];
+        $("questionFaceName").textContent = FACE_NAME[target];
+        $("questionHint").textContent = "少數嗰款";
+      } else if (cfg.kind === "add") {
+        $("questionLabel").textContent = "計一計";
+        text.textContent = question;
+        $("questionHint").textContent = "點中正確嘅和";
+      } else {
+        $("questionLabel").textContent = "填字母";
+        text.textContent = question;
+        zh.textContent = questionZh;
+        $("questionHint").textContent = "";
+      }
     }
+    let question = "", questionZh = "";
 
-    function showToast(text) {
-      toast.textContent = text;
+    function showToast(t) {
+      toast.textContent = t;
       toast.classList.add("show");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), 700);
     }
+    function clearArena() { items.forEach((it) => it.el.remove()); items = []; }
 
-    function clearArena() {
-      items.forEach((it) => it.el.remove());
-      items = [];
-    }
-
-    function placeItems(cfg) {
+    /* ---------- emoji ---------- */
+    function placeEmoji(cfg) {
       clearArena();
-      const w = arena.clientWidth;
-      const h = arena.clientHeight;
-      const size = cfg.size;
+      const w = arena.clientWidth, h = arena.clientHeight, size = cfg.size;
       document.documentElement.style.setProperty("--target", size + "px");
       const roles = [];
       for (let i = 0; i < cfg.minority; i++) roles.push(target);
       while (roles.length < cfg.total) roles.push(majority);
-      for (let i = roles.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [roles[i], roles[j]] = [roles[j], roles[i]];
-      }
-      roles.forEach((face) => {
+      shuffle(roles);
+      roles.forEach((f) => {
         const el = document.createElement("button");
         el.type = "button";
         el.className = "emoji";
-        el.textContent = face;
-        el.setAttribute("aria-label", face);
+        el.innerHTML = FACE_SVG[f];
+        el.setAttribute("aria-label", "臉：" + FACE_NAME[f]);
         const x = Math.random() * Math.max(1, w - size);
         const y = Math.random() * Math.max(1, h - size);
         const angle = Math.random() * Math.PI * 2;
         const speed = cfg.speed * (0.75 + Math.random() * 0.5);
-        const item = {
-          el,
-          face,
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          size,
-          found: false
-        };
+        const item = { el, face: f, x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, size, mode: "free", found: false };
         el.style.transform = "translate(" + x + "px," + y + "px)";
-        el.addEventListener("pointerdown", (ev) => {
-          ev.preventDefault();
-          onTap(item);
-        });
+        el.addEventListener("pointerdown", (ev) => { ev.preventDefault(); onTap(item); });
         arena.appendChild(el);
         items.push(item);
       });
     }
 
-    function startLevel(index) {
-      levelIndex = index;
-      const cfg = LEVELS[levelIndex];
-      majority = FACES[Math.floor(Math.random() * FACES.length)];
-      target = FACES.find((f) => f !== majority);
+    /* ---------- 加數 ---------- */
+    function partsForSum(sum, k) {
+      for (let t = 0; t < 300; t++) {
+        const parts = [];
+        let used = 0;
+        for (let j = 0; j < k - 1; j++) { const v = randInt(1, 9); parts.push(v); used += v; }
+        const last = sum - used;
+        if (last >= 1 && last <= 12) { parts.push(last); return parts; }
+      }
+      const parts = new Array(k - 1).fill(1);
+      parts.push(sum - (k - 1));
+      return parts;
+    }
+    function numberChoices(sum, cfg) {
+      const out = [];
+      for (let i = 0; i < cfg.correct; i++) out.push({ text: String(sum), correct: true });
+      const near = [];
+      [1, -1, 2, -2, 3, -3].forEach((d) => { const v = sum + d; if (v >= 0 && v <= 20) near.push({ text: String(v), correct: false }); });
+      const rest = [];
+      for (let v = 0; v <= 20; v++) if (v !== sum) rest.push({ text: String(v), correct: false });
+      shuffle(near); shuffle(rest);
+      out.push(...near, ...rest);
+      while (out.length < 90) { let v = randInt(0, 20); if (v === sum) v = (v + 1) % 21; out.push({ text: String(v), correct: false }); }
+      return out;
+    }
+    function makeAddRound(cfg) {
+      const k = cfg.terms === "mix" ? randInt(2, 3) : cfg.terms;
+      const sum = randInt(k === 2 ? 3 : 4, 20);
+      question = partsForSum(sum, k).join(" + ") + " = ?";
+      contents = numberChoices(sum, cfg);
+    }
+
+    /* ---------- 英文 ---------- */
+    function makeEnRound(cfg) {
+      const pool = WORDS[cfg.sub];
+      let w;
+      do { w = pool[randInt(0, pool.length - 1)]; } while (pool.length > 1 && w[0] === lastWord);
+      lastWord = w[0];
+      const word = w[0], idx = w[2];
+      question = word.slice(0, idx) + "?" + word.slice(idx + 1);
+      questionZh = w[1];
+      answer = word[idx];
+      contents = [];
+      for (let c = 97; c <= 122; c++) { const ch = String.fromCharCode(c); contents.push({ text: ch, correct: ch === answer }); }
+    }
+
+    /* ---------- 格仔飄動（加數、英文） ---------- */
+    function layoutInfo(cfg, kind) {
+      const w = Math.max(1, arena.clientWidth || 360);
+      const h = Math.max(1, arena.clientHeight || 600);
+      const pad = kind === "en" ? 4 : 8;
+      if (kind === "en") {
+        // 26 個字母：揀最接近正方形格仔、又能放下 26 格嘅欄數
+        let best = null;
+        for (let cols = 3; cols <= 8; cols++) {
+          const rows = Math.ceil(26 / cols);
+          const cw = w / cols, ch = h / rows;
+          const size = Math.min(44, Math.floor(cw - pad), Math.floor(ch - pad));
+          const score = size * 1000 - Math.abs(cw - ch);
+          if (!best || score > best.score) best = { cols, rows, size, score };
+        }
+        const size = Math.max(28, best.size);
+        return { cols: best.cols, rows: best.rows, count: 26, cellW: w / best.cols, cellH: h / best.rows, iw: size, ih: size };
+      }
+      const iw = cfg.itemW, ih = cfg.itemH;
+      let cols = Math.min(cfg.cols, Math.max(1, Math.floor(w / (iw + pad))));
+      const minCount = cfg.correct + 1;
+      let count = Math.min(cfg.total, cols * Math.max(1, Math.floor(h / (ih + pad))));
+      count = Math.max(minCount, count);
+      let rows = Math.ceil(count / cols);
+      while (count > minCount && h / rows < ih + pad) { count--; rows = Math.ceil(count / cols); }
+      return { cols, rows, count, cellW: w / cols, cellH: h / rows, iw, ih };
+    }
+    function pickContents(pool, count, wantedCorrect) {
+      const sel = shuffle(pool.slice()).slice(0, count);
+      const goal = Math.min(wantedCorrect, sel.length);
+      const present = new Set(sel.filter((c) => c.correct));
+      for (const c of pool) {
+        if (present.size >= goal) break;
+        if (!c.correct || present.has(c)) continue;
+        const at = sel.findIndex((x) => !x.correct);
+        if (at < 0) break;
+        sel[at] = c;
+        present.add(c);
+      }
+      return sel;
+    }
+    function renderCells(cfg) {
+      clearArena();
+      const info = layoutInfo(cfg, cfg.kind);
+      if (cfg.kind === "en") {
+        document.documentElement.style.setProperty("--item-font", Math.max(1.1, info.iw / 26).toFixed(2) + "rem");
+      } else {
+        document.documentElement.style.setProperty("--item-font", cfg.font + "rem");
+      }
+      const chosen = cfg.kind === "en" ? shuffle(contents.slice()) : pickContents(contents, info.count, cfg.correct);
+      const cellIds = shuffle(Array.from({ length: info.cols * info.rows }, (_, i) => i));
+      chosen.forEach((c, i) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "float-item" + (cfg.kind === "en" ? " is-letter" : "");
+        el.textContent = c.text;
+        el.setAttribute("aria-label", c.text);
+        el.style.width = info.iw + "px";
+        el.style.height = info.ih + "px";
+        const cellId = cellIds[i];
+        const cx = (cellId % info.cols) * info.cellW;
+        const cy = Math.floor(cellId / info.cols) * info.cellH;
+        const maxX = Math.max(0, info.cellW - info.iw);
+        const maxY = Math.max(0, info.cellH - info.ih);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = cfg.speed * (0.7 + Math.random() * 0.6);
+        const item = {
+          el, correct: c.correct, used: false, mode: "cell",
+          cx, cy, maxX, maxY,
+          ox: Math.random() * maxX, oy: Math.random() * maxY,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed
+        };
+        el.style.transform = "translate(" + (cx + item.ox) + "px," + (cy + item.oy) + "px)";
+        el.addEventListener("pointerdown", (ev) => { ev.preventDefault(); onTap(item); });
+        arena.appendChild(el);
+        items.push(item);
+      });
+    }
+    function newQuestion(cfg) {
+      pendingNext = 0;
+      if (cfg.kind === "add") makeAddRound(cfg); else makeEnRound(cfg);
+      renderCells(cfg);
+      updateHud();
+    }
+
+    /* ---------- 流程 ---------- */
+    function startSegment(index) {
+      segIndex = index;
+      const cfg = SEGMENTS[segIndex];
       found = 0;
       missesLeft = cfg.misses;
       timeLeft = cfg.seconds;
       paused = false;
+      pendingNext = 0;
       running = true;
-      document.getElementById("pauseBtn").textContent = "暫停";
+      $("pauseBtn").textContent = "暫停";
       arena.classList.remove("is-paused");
       show("play");
       requestAnimationFrame(() => {
-        placeItems(cfg);
-        updateHud();
+        if (cfg.kind === "emoji") {
+          majority = FACES[Math.floor(Math.random() * FACES.length)];
+          target = FACES.find((f) => f !== majority);
+          placeEmoji(cfg);
+          updateHud();
+        } else {
+          newQuestion(cfg);
+        }
         lastTs = 0;
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(tick);
       });
     }
-
-    function stopLoop() {
-      running = false;
-      cancelAnimationFrame(raf);
-    }
+    function stopLoop() { running = false; cancelAnimationFrame(raf); }
 
     function tick(ts) {
       if (!running) return;
@@ -400,22 +631,29 @@
       lastTs = ts;
       if (!paused) {
         timeLeft -= dt;
-        if (timeLeft <= 0) {
-          timeLeft = 0;
-          updateHud();
-          lose("時間到。");
-          return;
+        if (timeLeft <= 0) { timeLeft = 0; updateHud(); lose("時間到。"); return; }
+        const cfg = SEGMENTS[segIndex];
+        if (pendingNext > 0) {
+          pendingNext -= dt;
+          if (pendingNext <= 0) newQuestion(cfg);
         }
-        const w = arena.clientWidth;
-        const h = arena.clientHeight;
+        const w = arena.clientWidth, h = arena.clientHeight;
         items.forEach((it) => {
-          it.x += it.vx * dt;
-          it.y += it.vy * dt;
-          if (it.x <= 0) { it.x = 0; it.vx = Math.abs(it.vx); }
-          if (it.y <= 0) { it.y = 0; it.vy = Math.abs(it.vy); }
-          if (it.x >= w - it.size) { it.x = Math.max(0, w - it.size); it.vx = -Math.abs(it.vx); }
-          if (it.y >= h - it.size) { it.y = Math.max(0, h - it.size); it.vy = -Math.abs(it.vy); }
-          it.el.style.transform = "translate(" + it.x + "px," + it.y + "px)";
+          if (it.mode === "free") {
+            it.x += it.vx * dt; it.y += it.vy * dt;
+            if (it.x <= 0) { it.x = 0; it.vx = Math.abs(it.vx); }
+            if (it.y <= 0) { it.y = 0; it.vy = Math.abs(it.vy); }
+            if (it.x >= w - it.size) { it.x = Math.max(0, w - it.size); it.vx = -Math.abs(it.vx); }
+            if (it.y >= h - it.size) { it.y = Math.max(0, h - it.size); it.vy = -Math.abs(it.vy); }
+            it.el.style.transform = "translate(" + it.x + "px," + it.y + "px)";
+          } else {
+            it.ox += it.vx * dt; it.oy += it.vy * dt;
+            if (it.ox <= 0) { it.ox = 0; it.vx = Math.abs(it.vx); }
+            if (it.oy <= 0) { it.oy = 0; it.vy = Math.abs(it.vy); }
+            if (it.ox >= it.maxX) { it.ox = it.maxX; it.vx = -Math.abs(it.vx); }
+            if (it.oy >= it.maxY) { it.oy = it.maxY; it.vy = -Math.abs(it.vy); }
+            it.el.style.transform = "translate(" + (it.cx + it.ox) + "px," + (it.cy + it.oy) + "px)";
+          }
         });
         updateHud();
       }
@@ -423,75 +661,95 @@
     }
 
     function onTap(item) {
-      if (!running || paused) return;
-      if (item.found) return;
-      const cfg = LEVELS[levelIndex];
-      if (item.face === target) {
-        item.found = true;
+      if (!running || paused || pendingNext > 0) return;
+      const cfg = SEGMENTS[segIndex];
+      if (cfg.kind === "emoji") {
+        if (item.found) return;
+        if (item.face === target) {
+          item.found = true;
+          item.el.classList.add("found");
+          found += 1;
+          updateHud();
+          showToast("搵到！");
+          if (found >= cfg.need) winSegment();
+        } else {
+          missesLeft -= 1;
+          item.el.classList.add("miss");
+          setTimeout(() => item.el.classList.remove("miss"), 280);
+          updateHud();
+          showToast("點錯咗");
+          if (missesLeft <= 0) lose("點錯次數用完。");
+        }
+        return;
+      }
+      if (item.used) return;
+      if (item.correct) {
+        item.used = true;
         item.el.classList.add("found");
         found += 1;
         updateHud();
-        showToast("搵到！");
-        if (found >= cfg.need) winLevel();
+        showToast("啱啦！");
+        if (found >= cfg.need) { winSegment(); return; }
+        pendingNext = 0.45;
       } else {
         missesLeft -= 1;
         item.el.classList.add("miss");
         setTimeout(() => item.el.classList.remove("miss"), 280);
         updateHud();
-        showToast("點錯咗");
-        if (missesLeft <= 0) lose("點錯次數用完。");
+        showToast("唔啱呀");
+        if (missesLeft <= 0) lose("可錯次數用完。");
       }
     }
 
-    function winLevel() {
-      stopLoop();
-      if (levelIndex >= LEVELS.length - 1) {
-        show("win");
-        return;
+    function describe(cfg) {
+      if (cfg.kind === "emoji") return "搵出少數嗰款臉，限時 " + cfg.seconds + " 秒，要搵到 " + cfg.need + " 個，可錯 " + cfg.misses + " 次。";
+      if (cfg.kind === "add") {
+        const t = cfg.terms === 2 ? "兩個加數" : (cfg.terms === 3 ? "三個加數" : "兩或三個加數");
+        return t + "加法題，限時 " + cfg.seconds + " 秒，要答啱 " + cfg.need + " 題，可錯 " + cfg.misses + " 次。";
       }
-      const next = LEVELS[levelIndex + 1];
-      document.getElementById("betweenTitle").textContent = "第 " + LEVELS[levelIndex].level + " 關過咗";
-      document.getElementById("betweenText").textContent =
-        "下一關限時 " + next.seconds + " 秒，要搵到 " + next.need + " 個，點錯只得 " + next.misses + " 次。";
+      return "睇缺字母嘅拼寫同中文意思，點中缺少嗰個字母，限時 " + cfg.seconds + " 秒，要答啱 " + cfg.need + " 題，可錯 " + cfg.misses + " 次。";
+    }
+    function winSegment() {
+      stopLoop();
+      if (segIndex >= SEGMENTS.length - 1) { show("win"); return; }
+      const next = SEGMENTS[segIndex + 1];
+      $("betweenTitle").textContent = segNo(segIndex) + " " + segName(SEGMENTS[segIndex]) + " 過咗";
+      $("betweenText").textContent = "下一段係「" + segNo(segIndex + 1) + " " + segName(next) + "」：" + describe(next);
       show("between");
     }
-
     function lose(reason) {
       stopLoop();
-      document.getElementById("loseText").textContent =
-        reason + " 唔緊要，再嚟過。你可以重試第 " + LEVELS[levelIndex].level + " 關。";
+      $("loseText").textContent = reason + " 唔緊要，再嚟過。你可以重試「" + segNo(segIndex) + " " + segName(SEGMENTS[segIndex]) + "」。";
       show("lose");
     }
+    function goHome() { stopLoop(); clearArena(); show("home"); }
 
-    function goHome() {
-      stopLoop();
-      clearArena();
-      show("home");
-    }
-
-    document.getElementById("startBtn").addEventListener("click", () => startLevel(0));
-    document.getElementById("nextBtn").addEventListener("click", () => startLevel(levelIndex + 1));
-    document.getElementById("betweenHomeBtn").addEventListener("click", goHome);
-    document.getElementById("winAgainBtn").addEventListener("click", () => startLevel(0));
-    document.getElementById("winHomeBtn").addEventListener("click", goHome);
-    document.getElementById("retryBtn").addEventListener("click", () => startLevel(levelIndex));
-    document.getElementById("loseHomeBtn").addEventListener("click", goHome);
-    document.getElementById("pauseBtn").addEventListener("click", () => {
+    $("startBtn").addEventListener("click", () => startSegment(0));
+    $("nextBtn").addEventListener("click", () => startSegment(segIndex + 1));
+    $("betweenHomeBtn").addEventListener("click", goHome);
+    $("winAgainBtn").addEventListener("click", () => startSegment(0));
+    $("winHomeBtn").addEventListener("click", goHome);
+    $("retryBtn").addEventListener("click", () => startSegment(segIndex));
+    $("loseHomeBtn").addEventListener("click", goHome);
+    $("pauseBtn").addEventListener("click", () => {
       if (!running) return;
       paused = !paused;
       arena.classList.toggle("is-paused", paused);
-      document.getElementById("pauseBtn").textContent = paused ? "繼續" : "暫停";
+      $("pauseBtn").textContent = paused ? "繼續" : "暫停";
       lastTs = 0;
     });
-
     window.addEventListener("resize", () => {
-      if (!screens.play.classList.contains("is-on")) return;
-      const w = arena.clientWidth;
-      const h = arena.clientHeight;
-      items.forEach((it) => {
-        it.x = Math.min(it.x, Math.max(0, w - it.size));
-        it.y = Math.min(it.y, Math.max(0, h - it.size));
-      });
+      if (!screens.play.classList.contains("is-on") || !running) return;
+      const cfg = SEGMENTS[segIndex];
+      if (cfg.kind === "emoji") {
+        const w = arena.clientWidth, h = arena.clientHeight;
+        items.forEach((it) => {
+          it.x = Math.min(it.x, Math.max(0, w - it.size));
+          it.y = Math.min(it.y, Math.max(0, h - it.size));
+        });
+      } else {
+        renderCells(cfg);
+      }
     });
   </script>
 </body>
