@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>表情捉迷藏</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --ink: #2a2433;
+      --muted: #5c5468;
+      --card: #fffaf3;
+      --accent: #3d5a80;
+      --accent-ink: #fff;
+      --good: #1f7a4d;
+      --bad: #b42318;
+      --line: #e4d8c8;
+      --target: 48px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+    body {
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+    button {
+      font: inherit;
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+    .screen {
+      display: none;
+      min-height: 100dvh;
+      padding:
+        max(16px, env(safe-area-inset-top, 0px))
+        max(16px, env(safe-area-inset-right, 0px))
+        max(16px, env(safe-area-inset-bottom, 0px))
+        max(16px, env(safe-area-inset-left, 0px));
+    }
+    .screen.is-on { display: flex; flex-direction: column; }
+    .home, .result, .between {
+      justify-content: center;
+      align-items: stretch;
+      gap: 14px;
+      max-width: 28rem;
+      margin: 0 auto;
+    }
+    h1, h2 { margin: 0; line-height: 1.25; }
+    h1 { font-size: clamp(1.8rem, 1.2rem + 4vw, 2.4rem); text-align: center; }
+    h2 { font-size: clamp(1.5rem, 1.1rem + 3vw, 2rem); text-align: center; }
+    .pair {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      font-size: 4rem;
+      line-height: 1;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+    }
+    .card p { margin: 0.35em 0; color: var(--muted); line-height: 1.5; }
+    .card strong { color: var(--ink); }
+    .primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      padding: 12px 16px;
+    }
+    .ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-weight: 700;
+      padding: 12px 16px;
+    }
+    .play { padding: 0; }
+    .hud {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 8px;
+      padding:
+        max(8px, env(safe-area-inset-top, 0px))
+        max(10px, env(safe-area-inset-right, 0px))
+        8px
+        max(10px, env(safe-area-inset-left, 0px));
+      background: #fffaf3;
+      border-bottom: 1px solid var(--line);
+    }
+    .hud-main { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+    .chip {
+      background: #f3eadc;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .chip b { font-variant-numeric: tabular-nums; }
+    .target-line {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+    }
+    .target-face { font-size: 1.8rem; line-height: 1; }
+    .hud-actions { display: flex; gap: 6px; align-items: start; }
+    .hud-actions button {
+      background: #efe4d4;
+      color: var(--ink);
+      padding: 0 12px;
+      font-size: 0.95rem;
+    }
+    .arena {
+      position: relative;
+      flex: 1 1 auto;
+      overflow: hidden;
+      touch-action: none;
+      background:
+        radial-gradient(circle at 20% 10%, #fff8ee, transparent 40%),
+        radial-gradient(circle at 80% 90%, #efe3d2, transparent 42%),
+        var(--bg);
+    }
+    .emoji {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--target);
+      height: var(--target);
+      padding: 0;
+      border-radius: 50%;
+      background: transparent;
+      font-size: calc(var(--target) * 0.72);
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .emoji.found {
+      background: rgba(31, 122, 77, 0.18);
+      box-shadow: inset 0 0 0 3px var(--good);
+    }
+    .emoji.miss {
+      background: rgba(180, 35, 24, 0.16);
+    }
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: max(12px, env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: rgba(42, 36, 51, 0.88);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .toast.show { opacity: 1; }
+    .paused-banner {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(244, 239, 230, 0.72);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .arena.is-paused .paused-banner { display: grid; }
+    .big-emoji { text-align: center; font-size: 4.2rem; line-height: 1; }
+    .rotate-note {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (orientation: landscape) and (max-height: 500px) {
+      .rotate-note { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <section id="home" class="screen home is-on" aria-labelledby="home-title">
+    <div class="pair" aria-hidden="true"><span>😕</span><span>🙁</span></div>
+    <h1 id="home-title">表情捉迷藏</h1>
+    <div class="card">
+      <p>畫面會飄住好多 <strong>😕</strong> 同 <strong>🙁</strong>。每關會隨機揀一款做多數，你要搵出少數嗰款。</p>
+      <p><strong>第一關</strong>：限時 2 分鐘，點中 3 個少數表情。點錯只得 5 次。</p>
+      <p><strong>第二關</strong>：限時 90 秒，點中 5 個，點錯只得 4 次，飄得再快啲、再密啲。</p>
+      <p><strong>第三關</strong>：限時 60 秒，點中 7 個，點錯只得 3 次，最快最密。</p>
+      <p>過晒三關就完成。時間用完，或者點錯次數用完，就當輸。</p>
+    </div>
+    <button class="primary" id="startBtn" type="button">開始遊戲</button>
+    <p class="rotate-note">請將手機轉直，用直向玩。</p>
+  </section>
+
+  <section id="play" class="screen play" aria-label="遊戲畫面">
+    <div class="hud">
+      <div class="hud-main">
+        <span class="chip">第 <b id="levelNum">1</b> 關</span>
+        <span class="chip">時間 <b id="timeLeft">2:00</b></span>
+        <span class="chip">搵到 <b id="foundNum">0</b>/<b id="needNum">3</b></span>
+        <span class="chip">仲可以錯 <b id="missLeft">5</b> 次</span>
+      </div>
+      <div class="hud-actions">
+        <button id="pauseBtn" type="button">暫停</button>
+      </div>
+      <div class="target-line">要搵嘅係 <span class="target-face" id="targetFace">🙁</span><strong id="targetName" hidden>🙁</strong></div>
+    </div>
+    <div class="arena" id="arena">
+      <div class="paused-banner" id="pausedBanner">已暫停</div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="between" class="screen between" aria-labelledby="betweenTitle">
+    <div class="big-emoji" aria-hidden="true">🎉</div>
+    <h2 id="betweenTitle">過關</h2>
+    <div class="card"><p id="betweenText"></p></div>
+    <button class="primary" id="nextBtn" type="button">下一關</button>
+    <button class="ghost" id="betweenHomeBtn" type="button">返回首頁</button>
+  </section>
+
+  <section id="win" class="screen result" aria-labelledby="winTitle">
+    <div class="big-emoji" aria-hidden="true">🏆</div>
+    <h2 id="winTitle">恭喜你！</h2>
+    <div class="card"><p>三關都過晒。😕 同 🙁 都難唔到你，做得好好。</p></div>
+    <button class="primary" id="winAgainBtn" type="button">再玩一次</button>
+    <button class="ghost" id="winHomeBtn" type="button">返回首頁</button>
+  </section>
+
+  <section id="lose" class="screen result" aria-labelledby="loseTitle">
+    <div class="big-emoji" aria-hidden="true">💪</div>
+    <h2 id="loseTitle">唔緊要，再嚟過</h2>
+    <div class="card"><p id="loseText">今次未過到，但你好接近。休息一陣，再試多次就得。</p></div>
+    <button class="primary" id="retryBtn" type="button">重試呢一關</button>
+    <button class="ghost" id="loseHomeBtn" type="button">返回首頁</button>
+  </section>
+
+  <script>
+    const FACES = ["😕", "🙁"];
+    const LEVELS = [
+      { level: 1, seconds: 120, need: 3, misses: 5, total: 42, minority: 5, speed: 28, size: 52 },
+      { level: 2, seconds: 90, need: 5, misses: 4, total: 58, minority: 8, speed: 46, size: 48 },
+      { level: 3, seconds: 60, need: 7, misses: 3, total: 74, minority: 10, speed: 68, size: 44 }
+    ];
+
+    const screens = {
+      home: document.getElementById("home"),
+      play: document.getElementById("play"),
+      between: document.getElementById("between"),
+      win: document.getElementById("win"),
+      lose: document.getElementById("lose")
+    };
+    const arena = document.getElementById("arena");
+    const toast = document.getElementById("toast");
+
+    let levelIndex = 0;
+    let items = [];
+    let target = "🙁";
+    let majority = "😕";
+    let found = 0;
+    let missesLeft = 5;
+    let timeLeft = 120;
+    let running = false;
+    let paused = false;
+    let raf = 0;
+    let lastTs = 0;
+    let toastTimer = 0;
+
+    function show(name) {
+      Object.entries(screens).forEach(([key, el]) => {
+        el.classList.toggle("is-on", key === name);
+      });
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(s / 60);
+      const r = String(s % 60).padStart(2, "0");
+      return m + ":" + r;
+    }
+
+    function updateHud() {
+      const cfg = LEVELS[levelIndex];
+      document.getElementById("levelNum").textContent = String(cfg.level);
+      document.getElementById("timeLeft").textContent = formatTime(timeLeft);
+      document.getElementById("foundNum").textContent = String(found);
+      document.getElementById("needNum").textContent = String(cfg.need);
+      document.getElementById("missLeft").textContent = String(missesLeft);
+      document.getElementById("targetFace").textContent = target;
+      document.getElementById("targetName").textContent = target;
+    }
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 700);
+    }
+
+    function clearArena() {
+      items.forEach((it) => it.el.remove());
+      items = [];
+    }
+
+    function placeItems(cfg) {
+      clearArena();
+      const w = arena.clientWidth;
+      const h = arena.clientHeight;
+      const size = cfg.size;
+      document.documentElement.style.setProperty("--target", size + "px");
+      const roles = [];
+      for (let i = 0; i < cfg.minority; i++) roles.push(target);
+      while (roles.length < cfg.total) roles.push(majority);
+      for (let i = roles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [roles[i], roles[j]] = [roles[j], roles[i]];
+      }
+      roles.forEach((face) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "emoji";
+        el.textContent = face;
+        el.setAttribute("aria-label", face);
+        const x = Math.random() * Math.max(1, w - size);
+        const y = Math.random() * Math.max(1, h - size);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = cfg.speed * (0.75 + Math.random() * 0.5);
+        const item = {
+          el,
+          face,
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size,
+          found: false
+        };
+        el.style.transform = "translate(" + x + "px," + y + "px)";
+        el.addEventListener("pointerdown", (ev) => {
+          ev.preventDefault();
+          onTap(item);
+        });
+        arena.appendChild(el);
+        items.push(item);
+      });
+    }
+
+    function startLevel(index) {
+      levelIndex = index;
+      const cfg = LEVELS[levelIndex];
+      majority = FACES[Math.floor(Math.random() * FACES.length)];
+      target = FACES.find((f) => f !== majority);
+      found = 0;
+      missesLeft = cfg.misses;
+      timeLeft = cfg.seconds;
+      paused = false;
+      running = true;
+      document.getElementById("pauseBtn").textContent = "暫停";
+      arena.classList.remove("is-paused");
+      show("play");
+      requestAnimationFrame(() => {
+        placeItems(cfg);
+        updateHud();
+        lastTs = 0;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(tick);
+      });
+    }
+
+    function stopLoop() {
+      running = false;
+      cancelAnimationFrame(raf);
+    }
+
+    function tick(ts) {
+      if (!running) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (!paused) {
+        timeLeft -= dt;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          updateHud();
+          lose("時間到。");
+          return;
+        }
+        const w = arena.clientWidth;
+        const h = arena.clientHeight;
+        items.forEach((it) => {
+          it.x += it.vx * dt;
+          it.y += it.vy * dt;
+          if (it.x <= 0) { it.x = 0; it.vx = Math.abs(it.vx); }
+          if (it.y <= 0) { it.y = 0; it.vy = Math.abs(it.vy); }
+          if (it.x >= w - it.size) { it.x = Math.max(0, w - it.size); it.vx = -Math.abs(it.vx); }
+          if (it.y >= h - it.size) { it.y = Math.max(0, h - it.size); it.vy = -Math.abs(it.vy); }
+          it.el.style.transform = "translate(" + it.x + "px," + it.y + "px)";
+        });
+        updateHud();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function onTap(item) {
+      if (!running || paused) return;
+      if (item.found) return;
+      const cfg = LEVELS[levelIndex];
+      if (item.face === target) {
+        item.found = true;
+        item.el.classList.add("found");
+        found += 1;
+        updateHud();
+        showToast("搵到！");
+        if (found >= cfg.need) winLevel();
+      } else {
+        missesLeft -= 1;
+        item.el.classList.add("miss");
+        setTimeout(() => item.el.classList.remove("miss"), 280);
+        updateHud();
+        showToast("點錯咗");
+        if (missesLeft <= 0) lose("點錯次數用完。");
+      }
+    }
+
+    function winLevel() {
+      stopLoop();
+      if (levelIndex >= LEVELS.length - 1) {
+        show("win");
+        return;
+      }
+      const next = LEVELS[levelIndex + 1];
+      document.getElementById("betweenTitle").textContent = "第 " + LEVELS[levelIndex].level + " 關過咗";
+      document.getElementById("betweenText").textContent =
+        "下一關限時 " + next.seconds + " 秒，要搵到 " + next.need + " 個，點錯只得 " + next.misses + " 次。";
+      show("between");
+    }
+
+    function lose(reason) {
+      stopLoop();
+      document.getElementById("loseText").textContent =
+        reason + " 唔緊要，再嚟過。你可以重試第 " + LEVELS[levelIndex].level + " 關。";
+      show("lose");
+    }
+
+    function goHome() {
+      stopLoop();
+      clearArena();
+      show("home");
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => startLevel(0));
+    document.getElementById("nextBtn").addEventListener("click", () => startLevel(levelIndex + 1));
+    document.getElementById("betweenHomeBtn").addEventListener("click", goHome);
+    document.getElementById("winAgainBtn").addEventListener("click", () => startLevel(0));
+    document.getElementById("winHomeBtn").addEventListener("click", goHome);
+    document.getElementById("retryBtn").addEventListener("click", () => startLevel(levelIndex));
+    document.getElementById("loseHomeBtn").addEventListener("click", goHome);
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      if (!running) return;
+      paused = !paused;
+      arena.classList.toggle("is-paused", paused);
+      document.getElementById("pauseBtn").textContent = paused ? "繼續" : "暫停";
+      lastTs = 0;
+    });
+
+    window.addEventListener("resize", () => {
+      if (!screens.play.classList.contains("is-on")) return;
+      const w = arena.clientWidth;
+      const h = arena.clientHeight;
+      items.forEach((it) => {
+        it.x = Math.min(it.x, Math.max(0, w - it.size));
+        it.y = Math.min(it.y, Math.max(0, h - it.size));
+      });
+    });
+  </script>
+</body>
+</html>
