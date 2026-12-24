@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "items": [
+    {
+      "id": "2026-12-24-15",
+      "date": "2026-12-24",
+      "title": "【量子介面將超過一百個原子連接到單一光纖，同時保持每個原子均可獨立存取】",
+      "summary": "日本研究人員開發出一種量子介面，把超過 100 個可獨立定址嘅銫原子耦合到一條光學納米光纖。選定原子可用聚焦激光激發，放出嘅光子會耦合進納米光纖並沿纖傳播。實驗平均困住 155 個銫原子，並確認個別位點是單個原子。呢個是實驗基礎，並不是已建成嘅量子網絡或量子電腦。",
+      "fb_url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0aebz2aVkhL7wSdj8XvYW2soEUgQAf3ji3PfbAoQe6o1i4pvuQ3egmFZZDXv3nX9Sl&id=61590125804782",
+      "source_url": "https://phys.org/news/2026-12-quantum-interface-links-atoms-optical.html",
+      "status": "published",
+      "tags": [
+        "量子",
+        "光纖",
+        "原子",
+        "量子介面"
+      ]
+    },
     {
       "id": "2026-12-22-31",
       "date": "2026-12-22",
